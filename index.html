@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shivam Shah | Aerospace Engineering Portfolio</title>
+<meta name="description" content="Aerospace engineering portfolio of Shivam Shah, Brunel University of London: CFD, finite element analysis, composites, MATLAB and an ongoing dissertation.">
+<meta name="theme-color" content="#dce8ee">
+<meta property="og:title" content="Shivam Shah | Aerospace Engineering Portfolio">
+<meta property="og:description" content="CFD, wing structures, composites and MATLAB, with models you can move.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://2404shiv.github.io/aerospace-portfolio/">
+<meta property="og:image" content="https://2404shiv.github.io/aerospace-portfolio/img/preview.jpg">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#cfd">Skip to projects</a>
+
+<header class="bar">
+  <a class="bar-name" href="#top">Shivam Shah</a>
+  <nav class="bar-links" aria-label="Projects">
+    <a href="#cfd">Aerofoil</a><a href="#wing">Wing</a><a href="#plate">Plate</a><a href="#laminate">Laminate</a><a href="#matlab">MATLAB</a><a href="#platform">Dissertation</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="bar-btn" id="motion" type="button">Pause motion</button>
+  <button class="bar-btn bar-menu" type="button" popovertarget="menu">Menu</button>
+</header>
+<nav id="menu" popover aria-label="Projects menu">
+  <a href="#cfd">Aerofoil</a><a href="#wing">Wing</a><a href="#plate">Plate</a><a href="#laminate">Laminate</a><a href="#matlab">MATLAB</a><a href="#platform">Dissertation</a><a href="#more">More work</a><a href="#contact">Contact</a>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="hero-top">
+    <h1><span>Shivam</span> <span>Shah</span></h1>
+    <p class="lede">Final-year aerospace engineering student at Brunel University of London. I model air and structures, then check the model against theory and measurement.</p>
+  </div>
+  <div class="tunnel">
+    <label for="alpha">Angle of attack <output id="alpha-out" for="alpha">13.87°</output></label>
+    <input id="alpha" type="range" min="-4" max="16" step="0.01" value="13.87">
+    <p>Ideal-flow lift coefficient <strong id="cl-out">2.17</strong>. This NACA 4412 flow is solved in your browser without viscosity. At 13.87° my turbulent CFD gives <strong>1.58</strong>, with viscosity accounting for much of the gap.</p>
+  </div>
+</section>
+
+<section class="chapter c-cfd" id="cfd"><div class="in">
+  <div class="head">
+    <h2>Air at the edge of stall</h2>
+    <p>I simulated turbulent flow over a NACA 4412 aerofoil near maximum lift in ANSYS Fluent, then compared the surface pressure with wind-tunnel measurements published by Coles and Wadcock in 1979.</p>
+  </div>
+  <figure class="wide">
+    <button class="zoom" type="button"><img src="img/cfd-velocity.webp" width="1600" height="900" loading="lazy" alt="Fluent contour of streamwise velocity around the NACA 4412. Fast red flow over the nose and upper surface, slow blue flow near the upper trailing edge."></button>
+    <figcaption>Streamwise velocity from my medium mesh. Red air is accelerating over the nose. Blue air near the trailing edge has almost stopped.</figcaption>
+  </figure>
+  <div class="split">
+    <figure>
+      <div id="cp" class="chart"></div>
+      <figcaption>Pressure coefficient along the chord. Move across the chart to compare simulation and experiment.</figcaption>
+    </figure>
+    <div>
+      <h3>Is the answer the mesh, or the physics?</h3>
+      <p>Three meshes settle that. From medium to fine, lift moved by 0.0312% and drag by 1.0183%, so I used the medium mesh at a quarter of the cells.</p>
+      <table>
+        <thead><tr><th scope="col">Mesh</th><th scope="col">Cells</th><th scope="col">Lift</th><th scope="col">Drag</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Coarse</th><td>78,874</td><td>1.5222</td><td>0.04204</td></tr>
+          <tr class="pick"><th scope="row">Medium</th><td>320,829</td><td>1.5824</td><td>0.03515</td></tr>
+          <tr><th scope="row">Fine</th><td>1,292,140</td><td>1.5829</td><td>0.03480</td></tr>
+        </tbody>
+      </table>
+      <dl class="facts">
+        <div><dt>Reynolds number</dt><dd>1.52 million</dd></div>
+        <div><dt>Turbulence model</dt><dd>Steady RANS, SST k-omega</dd></div>
+        <div><dt>Incidence</dt><dd>13.87°</dd></div>
+      </dl>
+      <aside><h4>What I would question</h4><p>The simulation overpredicts suction on the upper surface and misses the measured pressure near the trailing edge. Without wall shear stress I cannot place the separation point, so an unsteady run is the next step.</p></aside>
+    </div>
+  </div>
+</div></section>
+
+<section class="chapter c-wing" id="wing"><div class="in">
+  <div class="wing-grid">
+    <div class="head">
+      <h2>22.5&nbsp;kN on a 1.5&nbsp;m wing</h2>
+      <p>A three-cell wing box: thin skin, a C-section spar, an I-section spar and a clamped root. I worked out bending, shear flow and shear centre with a 12-boom idealisation, then built it in Abaqus.</p>
+    </div>
+    <figure class="wing-model">
+      <canvas id="wing3d" role="img" aria-label="Rotating 3D wing box bending downwards under load, coloured by vertical displacement"></canvas>
+      <div class="ctl">
+        <label for="load">Applied load <output id="load-out" for="load">22.5 kN</output></label>
+        <input id="load" type="range" min="0" max="100" value="100">
+        <p>Tip displacement <strong id="tip-out">17.69 mm</strong></p>
+      </div>
+      <figcaption>Drag to turn it. The shape follows my fine-mesh rib displacements, scaled linearly with load and drawn 15 times larger than life.</figcaption>
+    </figure>
+  </div>
+  <div class="split flip">
+    <figure class="views">
+      <button class="zoom" type="button"><img id="wing-img" src="img/wing-stress.webp" width="1600" height="980" loading="lazy" alt="Abaqus contour of von Mises stress on the wing box"></button>
+      <div class="tabs" role="group" aria-label="Abaqus result shown">
+        <button type="button" aria-pressed="true" data-src="wing-stress" data-alt="Abaqus contour of von Mises stress on the wing box" data-cap="Von Mises stress on the outer shell surface. The peak is about 329 MPa.">Stress</button>
+        <button type="button" aria-pressed="false" data-src="wing-displacement" data-alt="Abaqus contour of vertical displacement on the wing box" data-cap="Vertical displacement. The skin dips between ribs, up to about 26.75 mm locally.">Displacement</button>
+        <button type="button" aria-pressed="false" data-src="wing-setup" data-alt="Abaqus model of the wing box showing load arrows and the fixed root" data-cap="Model setup, with 0.05 MPa on the upper skin and the root fully fixed.">Setup</button>
+      </div>
+      <figcaption id="wing-cap" aria-live="polite">Von Mises stress on the outer shell surface. The peak is about 329 MPa.</figcaption>
+    </figure>
+    <div>
+      <h3>The checks that passed</h3>
+      <p>The root reaction equals the applied load at 22.5 kN. Tip displacement changed by 0.43% between the two finest meshes, the last with 21,000 elements.</p>
+      <aside><h4>The one that did not</h4><p>My analytical model predicts 169 to 223% more twist than Abaqus. The load sits only 2.9 mm from the shear centre, so a 1 mm error there shifts the torque by about 35%. A pure-torque model would isolate the cause.</p></aside>
+    </div>
+  </div>
+</div></section>
+
+<section class="chapter c-plate" id="plate"><div class="in">
+  <div class="head">
+    <h2>Fourier against finite elements</h2>
+    <p>How far does a thin plate sag under a patch of pressure? I solved it twice: with a Navier double sine series, and with shell elements in Abaqus. Add terms to the series and watch the two agree.</p>
+  </div>
+  <figure class="plate-model">
+    <canvas id="plate3d" role="img" aria-label="Deflected plate surface computed from the Navier series"></canvas>
+    <div class="ctl">
+      <label for="modes">Highest sine mode <output id="modes-out" for="modes">1</output></label>
+      <input id="modes" type="range" min="0" max="7" step="1" value="0">
+      <p>Centre displacement <strong id="w-out">24.21 mm</strong><br>Difference from Abaqus <strong id="e-out">3.59%</strong></p>
+    </div>
+    <figcaption>790 × 485 × 2.5 mm plate with 0.01 MPa on the centre. Computed live from the series in my report, drawn 7 times larger than life.</figcaption>
+  </figure>
+  <div class="trio">
+    <div><h3>0.10%</h3><p>between the finest Abaqus model (25.11 mm) and the full series (25.08 mm).</p></div>
+    <div><h3>77% fewer elements</h3><p>Modelling a quarter of the plate with symmetry gave the same displacement with 985 elements instead of 4,338.</p></div>
+    <div><h3>What I would question</h3><p>The plate moves ten times its own thickness, so small-deflection theory is stretched. Two methods agreeing shows consistency. A nonlinear study would test the assumption they share.</p></div>
+  </div>
+</div></section>
+
+<section class="chapter c-lam" id="laminate"><div class="in">
+  <div class="split">
+    <div>
+      <div class="head">
+        <h2>Take out one ply and get stronger</h2>
+        <p>A four-ply laminate under 350 MPa of tension and 250 MPa of shear. The brief: remove one ply. The obvious choice is the first one to fail. Try it.</p>
+      </div>
+      <div class="plies" role="group" aria-label="Choose a ply to remove">
+        <button type="button" data-ply="1" aria-pressed="false">60°</button>
+        <button type="button" data-ply="2" aria-pressed="false">0° <small>fails first</small></button>
+        <button type="button" data-ply="3" aria-pressed="false">90°</button>
+        <button type="button" data-ply="4" aria-pressed="false">−30°</button>
+      </div>
+      <div class="fos" aria-live="polite">
+        <p>Minimum factor of safety <strong id="fos-out">0.468</strong></p>
+        <div class="meter"><i id="fos-bar"></i></div>
+        <p id="fos-note">All four plies in place. The 0° ply governs, and the laminate fails at 47% of the load.</p>
+      </div>
+    </div>
+    <div class="stack" id="stack" aria-hidden="true">
+      <i data-ply="4" style="--a:30deg;--n:0"></i><i data-ply="3" style="--a:-90deg;--n:1"></i><i data-ply="2" style="--a:0deg;--n:2"></i><i data-ply="1" style="--a:-60deg;--n:3"></i>
+    </div>
+  </div>
+  <div class="duo">
+    <p>I calculated ply stresses with classical laminate theory and matched them against Abaqus to within 0.001%, then ranked every option with the Tsai-Hill criterion. Removing the −30° ply raised the factor of safety by 7.66% and cut a third of the mass.</p>
+    <aside><h4>What I would question</h4><p>0.503 is still below 1, so the redesign does not carry the full load. If the applied force stays constant instead of the stress, it drops to about 0.336.</p></aside>
+  </div>
+</div></section>
+
+<section class="chapter c-mat" id="matlab"><div class="in">
+  <div class="split">
+    <figure>
+      <canvas id="heat" width="96" height="96" role="img" aria-label="Heat spreading through a square plate with cold edges"></canvas>
+      <div class="tabs"><button type="button" id="spark">Add a hotspot</button><button type="button" id="cool">Clear</button></div>
+      <figcaption>Draw on the plate to heat it. The edges are held cold.</figcaption>
+    </figure>
+    <div>
+      <div class="head">
+        <h2>A solver written in MATLAB</h2>
+        <p>I wrote an unsteady two-dimensional diffusion solver from first principles: finite differences in space, forward Euler in time, with fixed, periodic or time-varying edges. The plate here steps the same scheme.</p>
+      </div>
+      <figure class="code"><figcaption>MATLAB, the update at every interior point</figcaption>
+<pre tabindex="0"><code>dudx2 = (u(i+1,j) - 2*u(i,j) + u(i-1,j)) / dx^2;
+dudy2 = (u(i,j+1) - 2*u(i,j) + u(i,j-1)) / dy^2;
+utp1(i,j) = u(i,j) + nu*dt*(dudx2 + dudy2);</code></pre></figure>
+      <figure class="code tex">
+        <figcaption>LaTeX, how I write it up <button type="button" id="tex">Show source</button></figcaption>
+        <div id="tex-math"><math display="block"><mfrac><mrow><mi>∂</mi><mi>u</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>ν</mi><mrow><mo stretchy="true">(</mo><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>u</mi></mrow><mrow><mi>∂</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>u</mi></mrow><mrow><mi>∂</mi><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true">)</mo></mrow></math></div>
+        <pre id="tex-src" tabindex="0" hidden><code>\frac{\partial u}{\partial t} = \nu \left(
+  \frac{\partial^2 u}{\partial x^2}
+  + \frac{\partial^2 u}{\partial y^2} \right)</code></pre>
+      </figure>
+      <p>It stays stable only while the timestep is below Δx²/4ν, so I kept mine well inside that limit. My CFD and solver reports are typeset in LaTeX.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="chapter c-plat" id="platform"><div class="in">
+  <div class="split flip">
+    <figure>
+      <svg id="rig" viewBox="0 0 520 440" role="img" aria-label="Top view of a balance platform with four load cells and a movable centre of pressure">
+        <g id="rig-body">
+          <rect x="70" y="60" width="380" height="320" rx="26" class="deck"/>
+          <path d="M260 84V356M94 220H426" class="axis"/>
+          <g id="cells"></g>
+          <circle id="cop" r="20" cx="260" cy="220" tabindex="0" role="slider" aria-label="Centre of pressure, use arrow keys to move" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="centred"/>
+        </g>
+      </svg>
+      <div class="tabs" role="group" aria-label="Disturb the platform"><button type="button" data-kick="x">Push X</button><button type="button" data-kick="y">Push Y</button><button type="button" data-kick="yaw">Twist</button></div>
+      <figcaption>Drag the dot, a 75 kg person’s centre of pressure. Four load cells share the weight, and their readings alone give the position back: <strong id="cop-out">x 0 mm, y 0 mm</strong>. Illustrative concept, not a finished design.</figcaption>
+    </figure>
+    <div>
+      <div class="head">
+        <h2>A platform that trains balance</h2>
+        <p>My dissertation, in progress: a full-scale platform for people with Parkinson’s disease. It moves in two directions and rotates, on purpose, while measuring how a person recovers.</p>
+      </div>
+      <ul class="status">
+        <li class="done"><b>Done</b> Literature review and interim report</li>
+        <li><b>Next</b> Compare at least three mechanisms in a weighted decision matrix</li>
+        <li><b>Planned</b> Fusion 360 assembly of the chosen design</li>
+        <li><b>Planned</b> MATLAB model of motion, workspace and actuator demand</li>
+        <li><b>Planned</b> Abaqus checks on stress, deflection and safety factor</li>
+      </ul>
+      <p>Manufacture, patient testing and clinical validation are outside this project’s scope.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="chapter c-more" id="more"><div class="in">
+  <div class="head"><h2>Built, pitched and measured</h2></div>
+  <div class="more">
+    <article class="win"><h3>Project SunVeil</h3><p class="big">1st place</p><p>I led a team through Brunel’s 10-week READY Programme. We developed a concept for disinfecting textiles with ultraviolet light and riboflavin in Afghan displacement camps, presented it to the ACAA and were invited to the Mayor’s Parlour in Hillingdon.</p></article>
+    <article><h3>Autonomous robot</h3><p>Built a robot that senses obstacles with ultrasound, plans a path in real time and drives it. Sensing, decisions and motors working as one loop.</p></article>
+    <article><h3>Pipe climber</h3><p>Concept for the IMechE Design Challenge brief: two opposed rubber wheels on one motor grip a vertical pipe, stabiliser wheels stop it twisting, and a limit switch sends it home from the top.</p></article>
+  </div>
+  <div class="split degree">
+    <div>
+      <h3>What the degree has given me</h3>
+      <table class="skills">
+        <thead><tr><th scope="col">I can</th><th scope="col">Shown in</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Set up, mesh and validate CFD</th><td><a href="#cfd">Aerofoil</a></td></tr>
+          <tr><th scope="row">Build finite element models and prove convergence</th><td><a href="#wing">Wing</a>, <a href="#plate">Plate</a></td></tr>
+          <tr><th scope="row">Analyse composites ply by ply</th><td><a href="#laminate">Laminate</a></td></tr>
+          <tr><th scope="row">Write numerical solvers in MATLAB</th><td><a href="#matlab">Diffusion solver</a></td></tr>
+          <tr><th scope="row">Turn a human need into engineering requirements</th><td><a href="#platform">Dissertation</a></td></tr>
+          <tr><th scope="row">Lead a team and present to outsiders</th><td>SunVeil</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Selected marks</h3>
+      <dl class="marks">
+        <div style="--v:91.3"><dt>Engineering Mathematics and Programming II, exam</dt><dd>91.3%</dd></div>
+        <div style="--v:90"><dt>Mechanical Engineering Science, lab report</dt><dd>90.0%</dd></div>
+        <div style="--v:88.5"><dt>Machine elements, manufacturing, materials and CAD, assignment</dt><dd>88.5%</dd></div>
+      </dl>
+      <p class="note">Individual assessment marks. BEng Aerospace Engineering, expected graduation June 2027.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="chapter c-end" id="contact"><div class="in">
+  <h2>Let’s build something that flies</h2>
+  <p>I graduate in June 2027 and would love to hear about aerospace engineering roles.</p>
+  <p class="links"><a href="https://github.com/2404Shiv">GitHub</a><a href="#top">Back to the wind tunnel</a></p>
+</div></section>
+</main>
+
+<dialog id="box" aria-label="Enlarged figure"><img alt=""><button type="button" autofocus>Close</button></dialog>
+</body>
+</html>
