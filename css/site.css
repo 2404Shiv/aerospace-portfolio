@@ -189,7 +189,7 @@ math{font-size:1.75rem;font-family:"STIX Two Math","Cambria Math",math}
 .c-end .in>*+*{margin-top:2rem}.c-end .in>*{width:100%}
 .c-end p{font-size:1.25rem}
 .links{display:flex;flex-wrap:wrap;gap:.75rem;max-width:92rem}
-.links a{background:var(--ink);color:#fff;text-decoration:none;font-weight:650;padding:.9rem 1.5rem;border-radius:12px;transition:background-color .2s}
+.links a{max-width:100%;overflow-wrap:anywhere;background:var(--ink);color:#fff;text-decoration:none;font-weight:650;padding:.9rem 1.5rem;border-radius:12px;transition:background-color .2s}
 .links a:hover{background:#24405a}
 
 /* enlarged figure */
