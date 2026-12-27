@@ -1,5 +1,5 @@
-import { naca4412, panelSolver, inside, navier, navierTerms, plateStress, plate, wingSection, wingDrop, wingLoads, booms, panels, laminate, diffuse, balance } from './physics.js';
-import { cfd, upper, lower } from './data.js';
+import { naca4412, panelSolver, inside, navier, navierTerms, plateStress, plate, wingSection, wingDrop, wingLoads, booms, panels, laminate, diffuse, balance } from './physics.js?v=dev';
+import { cfd, upper, lower } from './data.js?v=dev';
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
