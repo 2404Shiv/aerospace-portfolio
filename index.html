@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shivam Shah | Aerospace Engineering Portfolio</title>
-<meta name="description" content="Aerospace engineering portfolio of Shivam Shah, Brunel University of London: CFD, finite element analysis, composites, MATLAB and an ongoing dissertation.">
+<title>Shivam Shah | Aerospace Engineering</title>
+<meta name="description" content="Shivam Shah, aerospace engineering student graduating from Brunel in June 2027. Analysis you can rely on, problems raised early, and experience leading people.">
 <meta name="theme-color" content="#dce8ee">
-<meta property="og:title" content="Shivam Shah | Aerospace Engineering Portfolio">
-<meta property="og:description" content="CFD, wing structures, composites and MATLAB, with models you can move.">
+<meta property="og:title" content="Shivam Shah | Aerospace Engineering">
+<meta property="og:description" content="I check the answer before your team builds on it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://2404shiv.github.io/aerospace-portfolio/">
 <meta property="og:image" content="https://2404shiv.github.io/aerospace-portfolio/img/preview.jpg">
@@ -17,87 +17,90 @@
 <script type="module" src="js/site.js?v=dev"></script>
 </head>
 <body>
-<a class="skip" href="#cfd">Skip to projects</a>
+<a class="skip" href="#offer">Skip to what I bring</a>
 
 <header class="bar">
   <a class="bar-name" href="#top">Shivam Shah</a>
-  <nav class="bar-links" aria-label="Projects">
-    <a href="#cfd">Aerofoil</a><a href="#wing">Wing</a><a href="#plate">Plate</a><a href="#laminate">Laminate</a><a href="#matlab">MATLAB</a><a href="#platform">Dissertation</a><a href="#contact">Contact</a>
+  <nav class="bar-links" aria-label="Sections">
+    <a href="#offer">What I bring</a><a href="#people">Experience</a><a href="#wing">Proof</a><a href="#plan">First 3 months</a><a href="#contact">Contact</a>
   </nav>
   <button class="bar-btn" id="motion" type="button">Pause motion</button>
   <button class="bar-btn bar-menu" type="button" popovertarget="menu">Menu</button>
 </header>
-<nav id="menu" popover aria-label="Projects menu">
-  <a href="#cfd">Aerofoil</a><a href="#wing">Wing</a><a href="#plate">Plate</a><a href="#laminate">Laminate</a><a href="#matlab">MATLAB</a><a href="#platform">Dissertation</a><a href="#more">More work</a><a href="#contact">Contact</a>
+<nav id="menu" popover aria-label="Sections menu">
+  <a href="#offer">What I bring</a><a href="#people">Experience</a><a href="#wing">Proof</a><a href="#plan">First 3 months</a><a href="#contact">Contact</a>
 </nav>
 
 <main id="top">
 <section class="hero">
-  <canvas id="press" aria-hidden="true"></canvas>
   <canvas id="flow" aria-hidden="true"></canvas>
-  <canvas id="foil" aria-hidden="true"></canvas>
   <div class="hero-top">
     <h1><span>Shivam</span> <span>Shah</span></h1>
-    <p class="lede">Final-year aerospace engineering student at Brunel University of London. I model air and structures, then check the model against theory and measurement.</p>
+    <div class="lede">
+      <p class="pitch">I check the answer before your team builds on it.</p>
+      <p>Final-year aerospace engineering student at Brunel University of London, graduating June 2027. I model, test and question designs, and I’ve led teams and run operations alongside my degree.</p>
+      <p class="links"><a href="mailto:shivamshah1@hotmail.co.uk">Email me</a><a class="quiet" href="#offer">What I’d bring</a></p>
+    </div>
   </div>
   <div class="tunnel">
-    <label for="alpha">Angle of attack <output id="alpha-out" for="alpha">13.87°</output></label>
+    <label for="alpha">Pitch the wing <output id="alpha-out" for="alpha">13.87°</output></label>
     <input id="alpha" type="range" min="-4" max="16" step="0.01" value="13.87">
-    <div class="tabs modes" role="group" aria-label="What the tunnel shows"><button type="button" data-mode="flow" aria-pressed="true">Streamlines</button><button type="button" data-mode="press" aria-pressed="false">Pressure field</button></div>
-    <p>Ideal-flow lift coefficient <strong id="cl-out">2.17</strong>. This NACA 4412 flow is solved live from 120 vortex and source panels, without viscosity. At 13.87° my turbulent CFD gives <strong>1.58</strong>, with viscosity accounting for much of the gap.</p>
+    <p>Live airflow over the aerofoil from my CFD project. Ideal-flow lift coefficient <strong id="cl-out">2.17</strong>. My turbulent simulation gives <strong>1.58</strong> at 13.87°, because real air is viscous.</p>
   </div>
 </section>
 
-<section class="chapter c-cfd" id="cfd"><div class="in">
+<section class="chapter c-offer" id="offer"><div class="in">
   <div class="head">
-    <h2>Air at the edge of stall</h2>
-    <p>I simulated turbulent flow over a NACA 4412 aerofoil near maximum lift in ANSYS Fluent, then compared the surface pressure with wind-tunnel measurements published by Coles and Wadcock in 1979.</p>
+    <h2>What your team gets</h2>
+    <p>Lots of graduates can run the software. I also find out whether to believe what comes out, say so when it’s wrong, and explain it to anyone in the room.</p>
   </div>
-  <figure class="wide">
-    <button class="zoom" type="button"><img src="img/cfd-velocity.webp" width="1600" height="900" loading="lazy" alt="Fluent contour of streamwise velocity around the NACA 4412. Fast red flow over the nose and upper surface, slow blue flow near the upper trailing edge."></button>
-    <figcaption>Streamwise velocity from my medium mesh. Red air is accelerating over the nose. Blue air near the trailing edge has almost stopped.</figcaption>
-  </figure>
-  <div class="split">
-    <figure>
-      <div id="cp" class="chart"></div>
-      <figcaption>Pressure coefficient along the chord. Move across the chart to compare simulation and experiment. The shaded area is the normal force.</figcaption>
-    </figure>
-    <div>
-      <h3>Is the answer the mesh, or the physics?</h3>
-      <p>Three meshes settle that. From medium to fine, lift moved by 0.0312% and drag by 1.0183%, so I used the medium mesh at a quarter of the cells.</p>
-      <table>
-        <thead><tr><th scope="col">Mesh</th><th scope="col">Cells</th><th scope="col">Lift</th><th scope="col">Drag</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Coarse</th><td>78,874</td><td>1.5222</td><td>0.04204</td></tr>
-          <tr class="pick"><th scope="row">Medium</th><td>320,829</td><td>1.5824</td><td>0.03515</td></tr>
-          <tr><th scope="row">Fine</th><td>1,292,140</td><td>1.5829</td><td>0.03480</td></tr>
-        </tbody>
-      </table>
-      <dl class="facts">
-        <div><dt>Reynolds number</dt><dd>1.52 million</dd></div>
-        <div><dt>Turbulence model</dt><dd>Steady RANS, SST k-omega</dd></div>
-        <div><dt>Incidence</dt><dd>13.87°</dd></div>
-      </dl>
-      <aside><h4>What I would question</h4><p>The simulation overpredicts suction on the upper surface and misses the measured pressure near the trailing edge. Without wall shear stress I cannot place the separation point, so an unsteady run is the next step.</p></aside>
-    </div>
+  <ul class="offer">
+    <li>
+      <div><h3>Answers you can rely on</h3><p>I test results against hand theory, finer meshes and published experiments before anyone builds on them.</p></div>
+      <a href="#cfd"><strong>0.03%</strong> <span>change in lift when I quadrupled the mesh</span></a>
+    </li>
+    <li>
+      <div><h3>Decisions made sooner</h3><p>I look for the smallest model that still gives the right answer, so nobody waits on detail they don’t need.</p></div>
+      <a href="#plate"><strong>77%</strong> <span>fewer elements for the same displacement</span></a>
+    </li>
+    <li>
+      <div><h3>Problems raised early</h3><p>When my wing model failed a check, I reported the gap, narrowed down the likely cause and proposed the test to settle it.</p></div>
+      <a href="#wing"><strong>2 of 3</strong> <span>wing checks passed, and I reported the third</span></a>
+    </li>
+    <li>
+      <div><h3>Someone who brings people with them</h3><p>I’ve led a team to a win, organised volunteers and suppliers, and presented to people outside engineering.</p></div>
+      <a href="#people"><strong>1st</strong> <span>place, leading a 10-week innovation project</span></a>
+    </li>
+  </ul>
+</div></section>
+
+<section class="chapter c-people" id="people"><div class="in">
+  <div class="head">
+    <h2>I’ve been trusted with real responsibility</h2>
+    <p>Three roles held alongside my studies, and what each one means for you.</p>
   </div>
-  <div class="maths">
-    <div class="maths-top"><h3>The equations behind the contour</h3><button type="button" class="tex-btn" aria-pressed="false">Show LaTeX</button></div>
-    <div class="eqs">
-      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>ρ</mi><mspace width="0.1667em"></mspace><msub><mover><mi>u</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover><mi>j</mi></msub><mfrac><mrow><mi>∂</mi><msub><mover><mi>u</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover><mi>i</mi></msub></mrow><mrow><mi>∂</mi><msub><mi>x</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mfrac><mrow><mi>∂</mi><mover><mi>p</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">‾</mo></mover></mrow><mrow><mi>∂</mi><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mo>+</mo><mfrac><mi>∂</mi><mrow><mi>∂</mi><msub><mi>x</mi><mi>j</mi></msub></mrow></mfrac><mrow><mo fence="true" form="prefix" stretchy="true">[</mo><mi>μ</mi><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mfrac><mrow><mi>∂</mi><msub><mover><mi>u</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover><mi>i</mi></msub></mrow><mrow><mi>∂</mi><msub><mi>x</mi><mi>j</mi></msub></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>∂</mi><msub><mover><mi>u</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover><mi>j</mi></msub></mrow><mrow><mi>∂</mi><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mo>−</mo><mi>ρ</mi><mspace width="0.1667em"></mspace><mrow><mover accent="true" class="tml-overline"><mrow><msubsup><mi>u</mi><mi>i</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msubsup><msubsup><mi>u</mi><mi>j</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msubsup></mrow><mo stretchy="true">‾</mo></mover></mrow><mo fence="true" form="postfix" stretchy="true">]</mo></mrow></mrow></math></div><pre tabindex="0" hidden><code>\rho\,\bar u_j\frac{\partial \bar u_i}{\partial x_j}=-\frac{\partial \bar p}{\partial x_i}+\frac{\partial}{\partial x_j}\left[\mu\left(\frac{\partial \bar u_i}{\partial x_j}+\frac{\partial \bar u_j}{\partial x_i}\right)-\rho\,\overline{u_i' u_j'}\right]</code></pre><p>Averaged momentum. The last term is turbulence, and it has to be modelled.</p></div>
-      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>μ</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><mi>ρ</mi><mspace width="0.1667em"></mspace><msub><mi>a</mi><mn>1</mn></msub><mi>k</mi></mrow><mrow><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><msub><mi>a</mi><mn>1</mn></msub><mi>ω</mi><mo separator="true">,</mo><mspace width="0.2778em"></mspace><mi>S</mi><msub><mi>F</mi><mn>2</mn></msub><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></mfrac></mrow></math></div><pre tabindex="0" hidden><code>\mu_t=\frac{\rho\,a_1 k}{\max\left(a_1\omega,\;S F_2\right)}</code></pre><p>The SST model caps turbulent stress as the flow nears separation, which is why I chose it here.</p></div>
-      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>R</mi><msub><mi>e</mi><mi>c</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>ρ</mi><mi>∞</mi></msub><msub><mi>U</mi><mi>∞</mi></msub><mi>c</mi></mrow><mi>μ</mi></mfrac><mo>=</mo><mfrac><mrow><mn>0.897</mn><mo>×</mo><mn>31.13</mn><mo>×</mo><mn>1</mn></mrow><mrow><mn>1.8357</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>5</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>1.52</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow></math></div><pre tabindex="0" hidden><code>Re_c=\frac{\rho_\infty U_\infty c}{\mu}=\frac{0.897\times 31.13\times 1}{1.8357\times10^{-5}}=1.52\times10^{6}</code></pre><p>Matches the wind-tunnel test, so the two can be compared.</p></div>
-      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>C</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mi>p</mi><mo>−</mo><msub><mi>p</mi><mi>∞</mi></msub></mrow><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>ρ</mi><mi>∞</mi></msub><msubsup><mi>U</mi><mi>∞</mi><mn class="tml-sml-pad">2</mn></msubsup></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>C</mi><mi>n</mi></msub><mo>=</mo><msubsup><mo movablelimits="false">∫</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><msub><mi>C</mi><mrow><mi>p</mi><mo separator="true">,</mo><mi>l</mi></mrow></msub><mo>−</mo><msub><mi>C</mi><mrow><mi>p</mi><mo separator="true">,</mo><mi>u</mi></mrow></msub><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mrow><mi mathvariant="normal">d</mi><mspace></mspace></mrow><mrow style="margin-left:-0.1667em;"></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mi>x</mi><mi>c</mi></mfrac></mstyle><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mo>≈</mo><mn>1.54</mn></mrow></math></div><pre tabindex="0" hidden><code>C_p=\frac{p-p_\infty}{\tfrac12\rho_\infty U_\infty^2},\qquad C_n=\int_0^1\left(C_{p,l}-C_{p,u}\right)\mathrm{d}\!\left(\tfrac{x}{c}\right)\approx 1.54</code></pre><p>The shaded area in the chart is the force normal to the chord.</p></div>
-      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><msub><mi>C</mi><mi>L</mi></msub></msub><mo>=</mo><mfrac><mrow><mo fence="true" form="prefix" stretchy="true">|</mo><mn>1.5829351</mn><mo>−</mo><mn>1.5824420</mn><mo fence="true" form="postfix" stretchy="true">|</mo></mrow><mn>1.5829351</mn></mfrac><mo>×</mo><mn>100</mn><mo>=</mo><mn>0.0312</mn><mi>%</mi></mrow></math></div><pre tabindex="0" hidden><code>\Delta_{C_L}=\frac{\left|1.5829351-1.5824420\right|}{1.5829351}\times100=0.0312\%</code></pre><p>Quadrupling the cells barely moves the lift.</p></div>
-    </div>
+  <div class="roles">
+    <article>
+      <div><h3>Team leader, Project SunVeil</h3><p class="when">Brunel READY Programme, September to December 2025</p></div>
+      <div><p>Led a 10-week project to design a reusable hygiene cloth for displacement camps in Afghanistan, using sunlight and vitamin B2 to disinfect it where power and clean water are scarce. We won first place. I presented the concept to the ACAA, and we were invited to the Mayor’s Parlour in Hillingdon.</p><p class="team"><b>For your team</b> I can lead, and I can make a technical idea clear to people who aren’t engineers.</p></div>
+    </article>
+    <article>
+      <div><h3>Finance and operations analyst</h3><p class="when">Goshalla in Leicester, registered charity, April 2024 to now</p></div>
+      <div><p>I coordinate volunteers, suppliers and planning for about eight events a year, with up to 600 people attending. I also assessed a £157,000 infrastructure investment and brought in better systems for records and communication.</p><p class="team"><b>For your team</b> I plan around real people, budgets and dates that don’t move.</p></div>
+    </article>
+    <article>
+      <div><h3>Finance and operations analyst, part time</h3><p class="when">Meadowscourt Care Home, April 2024 to June 2026</p></div>
+      <div><p>I traced mismatches between invoices, expenses and internal records back to their cause, then fixed them with staff and suppliers. I also built tools that automated routine reporting.</p><p class="team"><b>For your team</b> I chase an error to its source, and I can be trusted with confidential information.</p></div>
+    </article>
   </div>
 </div></section>
 
 <section class="chapter c-wing" id="wing"><div class="in">
   <div class="wing-grid">
     <div class="head">
-      <h2>22.5&nbsp;kN on a 1.5&nbsp;m wing</h2>
-      <p>A three-cell wing box: thin skin, a C-section spar, an I-section spar and a clamped root. I worked out bending, shear flow and shear centre with a 12-boom idealisation, then built it in Abaqus.</p>
+      <h2>I find where the load goes</h2>
+      <p>A 1.5&nbsp;m wing box carrying 22.5&nbsp;kN. I calculated bending, shear flow and twist by analytical methods, then built it in Abaqus and compared the two.</p>
+      <p class="team"><b>For your team</b> Every model arrives with a second opinion. Here the load balance and mesh check passed, but the twist didn’t match, so I said so and set out how to find the cause.</p>
     </div>
     <figure class="wing-model">
       <canvas id="wing3d" role="img" aria-label="Rotating 3D wing box bending downwards under load, coloured by vertical displacement"></canvas>
@@ -109,6 +112,25 @@
       </div>
       <figcaption>Drag to turn it. The shape follows my fine-mesh rib displacements, scaled linearly with load and drawn 15 times larger than life.</figcaption>
     </figure>
+  </div>
+  <details class="deep">
+    <summary>See the checks, shear flow and equations</summary>
+    <div class="deep-in">
+  <div class="split flip">
+    <figure class="views">
+      <button class="zoom" type="button"><img id="wing-img" src="img/wing-stress.webp" width="1600" height="980" loading="lazy" alt="Abaqus contour of von Mises stress on the wing box"></button>
+      <div class="tabs" role="group" aria-label="Abaqus result shown">
+        <button type="button" aria-pressed="true" data-src="wing-stress" data-alt="Abaqus contour of von Mises stress on the wing box" data-cap="Von Mises stress on the outer shell surface. The peak is about 329 MPa.">Stress</button>
+        <button type="button" aria-pressed="false" data-src="wing-displacement" data-alt="Abaqus contour of vertical displacement on the wing box" data-cap="Vertical displacement. The skin dips between ribs, up to about 26.75 mm locally.">Displacement</button>
+        <button type="button" aria-pressed="false" data-src="wing-setup" data-alt="Abaqus model of the wing box showing load arrows and the fixed root" data-cap="Model setup, with 0.05 MPa on the upper skin and the root fully fixed.">Setup</button>
+      </div>
+      <figcaption id="wing-cap" aria-live="polite">Von Mises stress on the outer shell surface. The peak is about 329 MPa.</figcaption>
+    </figure>
+    <div>
+      <h3>The checks that passed</h3>
+      <p>The root reaction equals the applied load at 22.5 kN. Tip displacement changed by 0.43% between the two finest meshes, the last with 21,000 elements.</p>
+      <aside><h4>The one that did not</h4><p>My analytical model predicts 169 to 223% more twist than Abaqus. The load sits only 2.9 mm from the shear centre, so a 1 mm error there shifts the torque by about 35%. A pure-torque model would isolate the cause.</p></aside>
+    </div>
   </div>
   <div class="split">
     <figure>
@@ -128,22 +150,6 @@
       </dl>
     </div>
   </div>
-  <div class="split flip">
-    <figure class="views">
-      <button class="zoom" type="button"><img id="wing-img" src="img/wing-stress.webp" width="1600" height="980" loading="lazy" alt="Abaqus contour of von Mises stress on the wing box"></button>
-      <div class="tabs" role="group" aria-label="Abaqus result shown">
-        <button type="button" aria-pressed="true" data-src="wing-stress" data-alt="Abaqus contour of von Mises stress on the wing box" data-cap="Von Mises stress on the outer shell surface. The peak is about 329 MPa.">Stress</button>
-        <button type="button" aria-pressed="false" data-src="wing-displacement" data-alt="Abaqus contour of vertical displacement on the wing box" data-cap="Vertical displacement. The skin dips between ribs, up to about 26.75 mm locally.">Displacement</button>
-        <button type="button" aria-pressed="false" data-src="wing-setup" data-alt="Abaqus model of the wing box showing load arrows and the fixed root" data-cap="Model setup, with 0.05 MPa on the upper skin and the root fully fixed.">Setup</button>
-      </div>
-      <figcaption id="wing-cap" aria-live="polite">Von Mises stress on the outer shell surface. The peak is about 329 MPa.</figcaption>
-    </figure>
-    <div>
-      <h3>The checks that passed</h3>
-      <p>The root reaction equals the applied load at 22.5 kN. Tip displacement changed by 0.43% between the two finest meshes, the last with 21,000 elements.</p>
-      <aside><h4>The one that did not</h4><p>My analytical model predicts 169 to 223% more twist than Abaqus. The load sits only 2.9 mm from the shear centre, so a 1 mm error there shifts the torque by about 35%. A pure-torque model would isolate the cause.</p></aside>
-    </div>
-  </div>
   <div class="maths">
     <div class="maths-top"><h3>From 12 booms to one twist angle</h3><button type="button" class="tex-btn" aria-pressed="false">Show LaTeX</button></div>
     <div class="eqs">
@@ -155,12 +161,123 @@
       <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>x</mi><mrow><mi>s</mi><mi>c</mi></mrow></msub><mo>=</mo><mn>152.892</mn><mtext> </mtext><mpadded lspace="0"><mi>mm</mi></mpadded><mo separator="true">,</mo><mspace width="2em"></mspace><mi>e</mi><mo>=</mo><mn>150</mn><mo>−</mo><mn>152.892</mn><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>2.892</mn><mtext> </mtext><mpadded lspace="0"><mi>mm</mi></mpadded></mrow></math></div><pre tabindex="0" hidden><code>x_{sc}=152.892\ \mathrm{mm},\qquad e=150-152.892=-2.892\ \mathrm{mm}</code></pre><p>The tiny offset that drives all the twist.</p></div>
     </div>
   </div>
+
+    </div>
+  </details>
+</div></section>
+
+<section class="chapter c-cfd" id="cfd"><div class="in">
+  <div class="split">
+    <div>
+      <div class="head">
+        <h2>I check simulation against the real thing</h2>
+        <p>I simulated turbulent flow over an aerofoil near maximum lift in ANSYS Fluent, then compared it with published wind-tunnel measurements from 1979.</p>
+        <p class="team"><b>For your team</b> You’ll know how far to trust a simulation. Mine follows the measured shape closely but gives slightly weaker suction along the upper surface, and you can see that gap in the chart.</p>
+      </div>
+    </div>
+    <figure>
+      <div id="cp" class="chart"></div>
+      <figcaption>Pressure coefficient along the chord. Move across the chart to compare simulation and experiment. The shaded area is the normal force.</figcaption>
+    </figure>
+  </div>
+  <details class="deep">
+    <summary>See the flow field, mesh study and equations</summary>
+    <div class="deep-in">
+  <figure class="wide">
+    <button class="zoom" type="button"><img src="img/cfd-velocity.webp" width="1600" height="900" loading="lazy" alt="Fluent contour of streamwise velocity around the NACA 4412. Fast red flow over the nose and upper surface, slow blue flow near the upper trailing edge."></button>
+    <figcaption>Streamwise velocity from my medium mesh. Red air is accelerating over the nose. Blue air near the trailing edge has almost stopped.</figcaption>
+  </figure>
+  <div class="split">
+    <div>
+      <h3>Is the answer the mesh, or the physics?</h3>
+      <p>Three meshes settle that. From medium to fine, lift moved by 0.0312% and drag by 1.0183%, so I used the medium mesh at a quarter of the cells.</p>
+      <table>
+        <thead><tr><th scope="col">Mesh</th><th scope="col">Cells</th><th scope="col">Lift</th><th scope="col">Drag</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Coarse</th><td>78,874</td><td>1.5222</td><td>0.04204</td></tr>
+          <tr class="pick"><th scope="row">Medium</th><td>320,829</td><td>1.5824</td><td>0.03515</td></tr>
+          <tr><th scope="row">Fine</th><td>1,292,140</td><td>1.5829</td><td>0.03480</td></tr>
+        </tbody>
+      </table>
+      </div>
+    <div><dl class="facts">
+        <div><dt>Reynolds number</dt><dd>1.52 million</dd></div>
+        <div><dt>Turbulence model</dt><dd>Steady RANS, SST k-omega</dd></div>
+        <div><dt>Incidence</dt><dd>13.87°</dd></div>
+      </dl>
+      <aside><h4>What I would question</h4><p>The simulation gives weaker upper-surface suction than the experiment, by about 0.2 on average, and misses the measured pressure near the trailing edge. Without wall shear stress I cannot place the separation point, so an unsteady run is the next step.</p></aside>
+    </div>
+  </div>
+  <div class="maths">
+    <div class="maths-top"><h3>The equations behind the contour</h3><button type="button" class="tex-btn" aria-pressed="false">Show LaTeX</button></div>
+    <div class="eqs">
+      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>ρ</mi><mspace width="0.1667em"></mspace><msub><mover><mi>u</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover><mi>j</mi></msub><mfrac><mrow><mi>∂</mi><msub><mover><mi>u</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover><mi>i</mi></msub></mrow><mrow><mi>∂</mi><msub><mi>x</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mfrac><mrow><mi>∂</mi><mover><mi>p</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">‾</mo></mover></mrow><mrow><mi>∂</mi><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mo>+</mo><mfrac><mi>∂</mi><mrow><mi>∂</mi><msub><mi>x</mi><mi>j</mi></msub></mrow></mfrac><mrow><mo fence="true" form="prefix" stretchy="true">[</mo><mi>μ</mi><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mfrac><mrow><mi>∂</mi><msub><mover><mi>u</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover><mi>i</mi></msub></mrow><mrow><mi>∂</mi><msub><mi>x</mi><mi>j</mi></msub></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>∂</mi><msub><mover><mi>u</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover><mi>j</mi></msub></mrow><mrow><mi>∂</mi><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mo>−</mo><mi>ρ</mi><mspace width="0.1667em"></mspace><mrow><mover accent="true" class="tml-overline"><mrow><msubsup><mi>u</mi><mi>i</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msubsup><msubsup><mi>u</mi><mi>j</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msubsup></mrow><mo stretchy="true">‾</mo></mover></mrow><mo fence="true" form="postfix" stretchy="true">]</mo></mrow></mrow></math></div><pre tabindex="0" hidden><code>\rho\,\bar u_j\frac{\partial \bar u_i}{\partial x_j}=-\frac{\partial \bar p}{\partial x_i}+\frac{\partial}{\partial x_j}\left[\mu\left(\frac{\partial \bar u_i}{\partial x_j}+\frac{\partial \bar u_j}{\partial x_i}\right)-\rho\,\overline{u_i' u_j'}\right]</code></pre><p>Averaged momentum. The last term is turbulence, and it has to be modelled.</p></div>
+      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>μ</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><mi>ρ</mi><mspace width="0.1667em"></mspace><msub><mi>a</mi><mn>1</mn></msub><mi>k</mi></mrow><mrow><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><msub><mi>a</mi><mn>1</mn></msub><mi>ω</mi><mo separator="true">,</mo><mspace width="0.2778em"></mspace><mi>S</mi><msub><mi>F</mi><mn>2</mn></msub><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></mfrac></mrow></math></div><pre tabindex="0" hidden><code>\mu_t=\frac{\rho\,a_1 k}{\max\left(a_1\omega,\;S F_2\right)}</code></pre><p>The SST model caps turbulent stress as the flow nears separation, which is why I chose it here.</p></div>
+      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>R</mi><msub><mi>e</mi><mi>c</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>ρ</mi><mi>∞</mi></msub><msub><mi>U</mi><mi>∞</mi></msub><mi>c</mi></mrow><mi>μ</mi></mfrac><mo>=</mo><mfrac><mrow><mn>0.897</mn><mo>×</mo><mn>31.13</mn><mo>×</mo><mn>1</mn></mrow><mrow><mn>1.8357</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>5</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>1.52</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow></math></div><pre tabindex="0" hidden><code>Re_c=\frac{\rho_\infty U_\infty c}{\mu}=\frac{0.897\times 31.13\times 1}{1.8357\times10^{-5}}=1.52\times10^{6}</code></pre><p>Matches the wind-tunnel test, so the two can be compared.</p></div>
+      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>C</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mi>p</mi><mo>−</mo><msub><mi>p</mi><mi>∞</mi></msub></mrow><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>ρ</mi><mi>∞</mi></msub><msubsup><mi>U</mi><mi>∞</mi><mn class="tml-sml-pad">2</mn></msubsup></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>C</mi><mi>n</mi></msub><mo>=</mo><msubsup><mo movablelimits="false">∫</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><msub><mi>C</mi><mrow><mi>p</mi><mo separator="true">,</mo><mi>l</mi></mrow></msub><mo>−</mo><msub><mi>C</mi><mrow><mi>p</mi><mo separator="true">,</mo><mi>u</mi></mrow></msub><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mrow><mi mathvariant="normal">d</mi><mspace></mspace></mrow><mrow style="margin-left:-0.1667em;"></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mi>x</mi><mi>c</mi></mfrac></mstyle><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mo>≈</mo><mn>1.54</mn></mrow></math></div><pre tabindex="0" hidden><code>C_p=\frac{p-p_\infty}{\tfrac12\rho_\infty U_\infty^2},\qquad C_n=\int_0^1\left(C_{p,l}-C_{p,u}\right)\mathrm{d}\!\left(\tfrac{x}{c}\right)\approx 1.54</code></pre><p>The shaded area in the chart is the force normal to the chord.</p></div>
+      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><msub><mi>C</mi><mi>L</mi></msub></msub><mo>=</mo><mfrac><mrow><mo fence="true" form="prefix" stretchy="true">|</mo><mn>1.5829351</mn><mo>−</mo><mn>1.5824420</mn><mo fence="true" form="postfix" stretchy="true">|</mo></mrow><mn>1.5829351</mn></mfrac><mo>×</mo><mn>100</mn><mo>=</mo><mn>0.0312</mn><mi>%</mi></mrow></math></div><pre tabindex="0" hidden><code>\Delta_{C_L}=\frac{\left|1.5829351-1.5824420\right|}{1.5829351}\times100=0.0312\%</code></pre><p>Quadrupling the cells barely moves the lift.</p></div>
+    </div>
+  </div>
+
+    </div>
+  </details>
+</div></section>
+
+<section class="chapter c-lam" id="laminate"><div class="in">
+  <div class="split">
+    <div>
+      <div class="head">
+        <h2>I test the obvious answer</h2>
+        <p>The task: make a four-ply composite lighter by removing one ply. The first ply to fail looks like the one to remove. Try it.</p>
+      </div>
+      <div class="plies" role="group" aria-label="Choose a ply to remove">
+        <button type="button" data-ply="1" aria-pressed="false">60°</button>
+        <button type="button" data-ply="2" aria-pressed="false">0° <small>fails first</small></button>
+        <button type="button" data-ply="3" aria-pressed="false">90°</button>
+        <button type="button" data-ply="4" aria-pressed="false">−30°</button>
+      </div>
+      <div class="fos" aria-live="polite">
+        <p>Minimum factor of safety <strong id="fos-out">0.468</strong></p>
+        <div class="meter"><i id="fos-bar"></i></div>
+        <p id="fos-note">All four plies in place. The 0° ply governs, and the laminate fails at 47% of the load.</p>
+      </div>
+      <p class="team"><b>For your team</b> I compare every option before recommending one. The best was a third lighter with a 7.66% higher factor of safety. It still fell short of the full load, and my report says that too.</p>
+    </div>
+    <div class="stack" id="stack" aria-hidden="true">
+      <i data-ply="4" style="--a:30deg;--n:0"></i><i data-ply="3" style="--a:-90deg;--n:1"></i><i data-ply="2" style="--a:0deg;--n:2"></i><i data-ply="1" style="--a:-60deg;--n:3"></i>
+    </div>
+  </div>
+  <details class="deep">
+    <summary>See the failure envelope, stiffness and equations</summary>
+    <div class="deep-in">
+  <div class="duo plots">
+    <figure><canvas id="env" role="img" aria-label="Tsai-Hill failure envelope for tension and shear with the applied load outside it"></canvas><figcaption>Failure envelope. The filled region is safe for every ply, and thin lines show each ply’s own limit. The brief’s load sits outside.</figcaption></figure>
+    <figure><canvas id="polar" role="img" aria-label="Polar plot of laminate stiffness against direction"></canvas><figcaption>Stiffness in every direction. The dashed line is the original laminate, so you can see what each removal changes.</figcaption></figure>
+  </div>
+  <div class="duo">
+    <p>I calculated ply stresses with classical laminate theory and matched them against Abaqus to within 0.001%, then ranked every option with the Tsai-Hill criterion. Removing the −30° ply raised the factor of safety by 7.66% and cut a third of the mass.</p>
+    <aside><h4>What I would question</h4><p>0.503 is still below 1, so the redesign does not carry the full load. If the applied force stays constant instead of the stress, it drops to about 0.336.</p></aside>
+  </div>
+  <div class="maths">
+    <div class="maths-top"><h3>Ply by ply, then failure</h3><button type="button" class="tex-btn" aria-pressed="false">Show LaTeX</button></div>
+    <div class="eqs">
+      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mover><mi>Q</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">‾</mo></mover><mn>11</mn></msub><mo>=</mo><msub><mi>Q</mi><mn>11</mn></msub><msup><mi>m</mi><mn>4</mn></msup><mo>+</mo><mn>2</mn><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><msub><mi>Q</mi><mn>12</mn></msub><mo>+</mo><mn>2</mn><msub><mi>Q</mi><mn>66</mn></msub><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><msup><mi>m</mi><mn>2</mn></msup><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><msub><mi>Q</mi><mn>22</mn></msub><msup><mi>n</mi><mn>4</mn></msup></mrow></math></div><pre tabindex="0" hidden><code>\bar Q_{11}=Q_{11}m^4+2\left(Q_{12}+2Q_{66}\right)m^2n^2+Q_{22}n^4</code></pre><p>Ply stiffness turned to the laminate axes, with m = cos θ and n = sin θ.</p></div>
+      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>𝐐</mi><mi>L</mi></msup><mo>=</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>4</mn></munderover></mrow><msub><mi>f</mi><mi>k</mi></msub><msub><mover><mi>𝐐</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>k</mi></msub><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="true">[</mo><mtable><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mn>88613</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>24509</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mrow><mo form="prefix" stretchy="false">−</mo><mn>12793</mn></mrow></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mn>24509</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>88613</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>12793</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow><mo form="prefix" stretchy="false">−</mo><mn>12793</mn></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>12793</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>27128</mn></mtd></mtr></mtable><mo fence="true" form="postfix" stretchy="true">]</mo></mrow><mpadded lspace="0"><mi>MPa</mi></mpadded></mrow></math></div><pre tabindex="0" hidden><code>\mathbf Q^L=\sum_{k=1}^{4}f_k\bar{\mathbf Q}_k=\begin{bmatrix}88613&amp;24509&amp;-12793\\24509&amp;88613&amp;12793\\-12793&amp;12793&amp;27128\end{bmatrix}\mathrm{MPa}</code></pre><p>Four plies averaged by thickness. The off-diagonal terms couple stretch to shear.</p></div>
+      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>𝜺</mi><mo>=</mo><msup><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><msup><mi>𝐐</mi><mi>L</mi></msup><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup><mi>𝝈</mi><mo separator="true">,</mo><mspace width="2em"></mspace><msup><mi>𝝈</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></msup><mo>=</mo><msub><mover><mi>𝐐</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>k</mi></msub><mspace width="0.1667em"></mspace><mi>𝜺</mi></mrow></math></div><pre tabindex="0" hidden><code>\boldsymbol\varepsilon=\left(\mathbf Q^L\right)^{-1}\boldsymbol\sigma,\qquad \boldsymbol\sigma^{(k)}=\bar{\mathbf Q}_k\,\boldsymbol\varepsilon</code></pre><p>All plies share one strain, so stiff plies attract stress.</p></div>
+      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>F</mi><mi>I</mi><mo>=</mo><mfrac><mrow><msubsup><mi>σ</mi><mn>1</mn><mn>2</mn></msubsup><mo>−</mo><msub><mi>σ</mi><mn>1</mn></msub><msub><mi>σ</mi><mn>2</mn></msub></mrow><msubsup><mi>T</mi><mi>x</mi><mn class="tml-med-pad">2</mn></msubsup></mfrac><mo>+</mo><mfrac><msubsup><mi>σ</mi><mn>2</mn><mn>2</mn></msubsup><msubsup><mi>T</mi><mi>y</mi><mn class="tml-med-pad">2</mn></msubsup></mfrac><mo>+</mo><mfrac><msubsup><mi>τ</mi><mn>12</mn><mn>2</mn></msubsup><msubsup><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow><mn class="tml-med-pad">2</mn></msubsup></mfrac></mrow></math></div><pre tabindex="0" hidden><code>FI=\frac{\sigma_1^2-\sigma_1\sigma_2}{T_x^2}+\frac{\sigma_2^2}{T_y^2}+\frac{\tau_{12}^2}{S_{xy}^2}</code></pre><p>Tsai-Hill failure index. A ply fails when it reaches 1.</p></div>
+      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>F</mi><mi>O</mi><mi>S</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mi>F</mi><mi>I</mi></mrow></msqrt></mfrac><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>4.57212</mn></msqrt></mfrac><mo>=</mo><mn>0.468</mn></mrow></math></div><pre tabindex="0" hidden><code>FOS=\frac{1}{\sqrt{FI}}=\frac{1}{\sqrt{4.57212}}=0.468</code></pre><p>The 0° ply carries 1,524 MPa along its fibres and fails first.</p></div>
+    </div>
+  </div>
+
+    </div>
+  </details>
 </div></section>
 
 <section class="chapter c-plate" id="plate"><div class="in">
   <div class="head">
-    <h2>Fourier against finite elements</h2>
-    <p>How far does a thin plate sag under a patch of pressure? I solved it twice: with a Navier double sine series, and with shell elements in Abaqus. Add terms to the series and watch the two agree.</p>
+    <h2>I get the same answer with less</h2>
+    <p>How far does a loaded plate sag? I solved it by theory and in Abaqus, and they agreed within 0.10%. Then I used symmetry to model only a quarter of it: 985 elements instead of 4,338, with the same result.</p>
+    <p class="team"><b>For your team</b> Faster runs, more design options tested in the same week, and a hand calculation behind the number.</p>
   </div>
   <figure class="plate-model">
     <canvas id="plate3d" role="img" aria-label="Deflected plate surface computed from the Navier series"></canvas>
@@ -172,6 +289,9 @@
     </div>
     <figcaption>790 × 485 × 2.5 mm plate with 0.01 MPa on the centre. Computed live from the series in my report, drawn 7 times larger than life.</figcaption>
   </figure>
+  <details class="deep">
+    <summary>See the series, limits and equations</summary>
+    <div class="deep-in">
   <div class="split spectrum">
     <canvas id="modes-map" role="img" aria-label="Grid of Fourier coefficients. The first mode dominates and the rest shrink quickly."></canvas>
     <div><h3>Where the answer lives</h3><p>Each square is one sine term, W<sub>mn</sub>, on a logarithmic scale. Lit squares are in the sum. The first term alone gets within 4%, and every later one is a correction. The numbers are powers of ten, in millimetres.</p></div>
@@ -191,49 +311,9 @@
       <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>σ</mi><mi>y</mi></msub><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mfrac><mrow><mi>E</mi><mi>z</mi></mrow><mrow><mn>1</mn><mo>−</mo><msup><mi>ν</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>w</mi></mrow><mrow><mi>∂</mi><msup><mi>y</mi><mn class="tml-sml-pad">2</mn></msup></mrow></mfrac><mo>+</mo><mi>ν</mi><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>w</mi></mrow><mrow><mi>∂</mi><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></mrow></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math></div><pre tabindex="0" hidden><code>\sigma_y=-\frac{Ez}{1-\nu^2}\left(\frac{\partial^2 w}{\partial y^2}+\nu\frac{\partial^2 w}{\partial x^2}\right)</code></pre><p>Stress uses second derivatives, so it converges more slowly than displacement.</p></div>
     </div>
   </div>
-</div></section>
 
-<section class="chapter c-lam" id="laminate"><div class="in">
-  <div class="split">
-    <div>
-      <div class="head">
-        <h2>Take out one ply and get stronger</h2>
-        <p>A four-ply laminate under 350 MPa of tension and 250 MPa of shear. The brief: remove one ply. The obvious choice is the first one to fail. Try it.</p>
-      </div>
-      <div class="plies" role="group" aria-label="Choose a ply to remove">
-        <button type="button" data-ply="1" aria-pressed="false">60°</button>
-        <button type="button" data-ply="2" aria-pressed="false">0° <small>fails first</small></button>
-        <button type="button" data-ply="3" aria-pressed="false">90°</button>
-        <button type="button" data-ply="4" aria-pressed="false">−30°</button>
-      </div>
-      <div class="fos" aria-live="polite">
-        <p>Minimum factor of safety <strong id="fos-out">0.468</strong></p>
-        <div class="meter"><i id="fos-bar"></i></div>
-        <p id="fos-note">All four plies in place. The 0° ply governs, and the laminate fails at 47% of the load.</p>
-      </div>
     </div>
-    <div class="stack" id="stack" aria-hidden="true">
-      <i data-ply="4" style="--a:30deg;--n:0"></i><i data-ply="3" style="--a:-90deg;--n:1"></i><i data-ply="2" style="--a:0deg;--n:2"></i><i data-ply="1" style="--a:-60deg;--n:3"></i>
-    </div>
-  </div>
-  <div class="duo plots">
-    <figure><canvas id="env" role="img" aria-label="Tsai-Hill failure envelope for tension and shear with the applied load outside it"></canvas><figcaption>Failure envelope. The filled region is safe for every ply, and thin lines show each ply’s own limit. The brief’s load sits outside.</figcaption></figure>
-    <figure><canvas id="polar" role="img" aria-label="Polar plot of laminate stiffness against direction"></canvas><figcaption>Stiffness in every direction. The dashed line is the original laminate, so you can see what each removal changes.</figcaption></figure>
-  </div>
-  <div class="duo">
-    <p>I calculated ply stresses with classical laminate theory and matched them against Abaqus to within 0.001%, then ranked every option with the Tsai-Hill criterion. Removing the −30° ply raised the factor of safety by 7.66% and cut a third of the mass.</p>
-    <aside><h4>What I would question</h4><p>0.503 is still below 1, so the redesign does not carry the full load. If the applied force stays constant instead of the stress, it drops to about 0.336.</p></aside>
-  </div>
-  <div class="maths">
-    <div class="maths-top"><h3>Ply by ply, then failure</h3><button type="button" class="tex-btn" aria-pressed="false">Show LaTeX</button></div>
-    <div class="eqs">
-      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mover><mi>Q</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">‾</mo></mover><mn>11</mn></msub><mo>=</mo><msub><mi>Q</mi><mn>11</mn></msub><msup><mi>m</mi><mn>4</mn></msup><mo>+</mo><mn>2</mn><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><msub><mi>Q</mi><mn>12</mn></msub><mo>+</mo><mn>2</mn><msub><mi>Q</mi><mn>66</mn></msub><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><msup><mi>m</mi><mn>2</mn></msup><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><msub><mi>Q</mi><mn>22</mn></msub><msup><mi>n</mi><mn>4</mn></msup></mrow></math></div><pre tabindex="0" hidden><code>\bar Q_{11}=Q_{11}m^4+2\left(Q_{12}+2Q_{66}\right)m^2n^2+Q_{22}n^4</code></pre><p>Ply stiffness turned to the laminate axes, with m = cos θ and n = sin θ.</p></div>
-      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>𝐐</mi><mi>L</mi></msup><mo>=</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>4</mn></munderover></mrow><msub><mi>f</mi><mi>k</mi></msub><msub><mover><mi>𝐐</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>k</mi></msub><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="true">[</mo><mtable><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mn>88613</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>24509</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mrow><mo form="prefix" stretchy="false">−</mo><mn>12793</mn></mrow></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mn>24509</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>88613</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>12793</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow><mo form="prefix" stretchy="false">−</mo><mn>12793</mn></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>12793</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>27128</mn></mtd></mtr></mtable><mo fence="true" form="postfix" stretchy="true">]</mo></mrow><mpadded lspace="0"><mi>MPa</mi></mpadded></mrow></math></div><pre tabindex="0" hidden><code>\mathbf Q^L=\sum_{k=1}^{4}f_k\bar{\mathbf Q}_k=\begin{bmatrix}88613&amp;24509&amp;-12793\\24509&amp;88613&amp;12793\\-12793&amp;12793&amp;27128\end{bmatrix}\mathrm{MPa}</code></pre><p>Four plies averaged by thickness. The off-diagonal terms couple stretch to shear.</p></div>
-      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>𝜺</mi><mo>=</mo><msup><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><msup><mi>𝐐</mi><mi>L</mi></msup><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup><mi>𝝈</mi><mo separator="true">,</mo><mspace width="2em"></mspace><msup><mi>𝝈</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></msup><mo>=</mo><msub><mover><mi>𝐐</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>k</mi></msub><mspace width="0.1667em"></mspace><mi>𝜺</mi></mrow></math></div><pre tabindex="0" hidden><code>\boldsymbol\varepsilon=\left(\mathbf Q^L\right)^{-1}\boldsymbol\sigma,\qquad \boldsymbol\sigma^{(k)}=\bar{\mathbf Q}_k\,\boldsymbol\varepsilon</code></pre><p>All plies share one strain, so stiff plies attract stress.</p></div>
-      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>F</mi><mi>I</mi><mo>=</mo><mfrac><mrow><msubsup><mi>σ</mi><mn>1</mn><mn>2</mn></msubsup><mo>−</mo><msub><mi>σ</mi><mn>1</mn></msub><msub><mi>σ</mi><mn>2</mn></msub></mrow><msubsup><mi>T</mi><mi>x</mi><mn class="tml-med-pad">2</mn></msubsup></mfrac><mo>+</mo><mfrac><msubsup><mi>σ</mi><mn>2</mn><mn>2</mn></msubsup><msubsup><mi>T</mi><mi>y</mi><mn class="tml-med-pad">2</mn></msubsup></mfrac><mo>+</mo><mfrac><msubsup><mi>τ</mi><mn>12</mn><mn>2</mn></msubsup><msubsup><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow><mn class="tml-med-pad">2</mn></msubsup></mfrac></mrow></math></div><pre tabindex="0" hidden><code>FI=\frac{\sigma_1^2-\sigma_1\sigma_2}{T_x^2}+\frac{\sigma_2^2}{T_y^2}+\frac{\tau_{12}^2}{S_{xy}^2}</code></pre><p>Tsai-Hill failure index. A ply fails when it reaches 1.</p></div>
-      <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>F</mi><mi>O</mi><mi>S</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mi>F</mi><mi>I</mi></mrow></msqrt></mfrac><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>4.57212</mn></msqrt></mfrac><mo>=</mo><mn>0.468</mn></mrow></math></div><pre tabindex="0" hidden><code>FOS=\frac{1}{\sqrt{FI}}=\frac{1}{\sqrt{4.57212}}=0.468</code></pre><p>The 0° ply carries 1,524 MPa along its fibres and fails first.</p></div>
-    </div>
-  </div>
+  </details>
 </div></section>
 
 <section class="chapter c-mat" id="matlab"><div class="in">
@@ -241,20 +321,30 @@
     <figure>
       <canvas id="heat" width="96" height="96" role="img" aria-label="Heat spreading through a square plate with cold edges"></canvas>
       <div class="tabs"><button type="button" id="spark">Add a hotspot</button><button type="button" id="cool">Clear</button></div>
-      <div class="ctl"><label for="step">Timestep number, r <output id="r-out" for="step">0.20</output></label>
-      <input id="step" type="range" min="0.05" max="0.3" step="0.01" value="0.2">
-      <p id="r-note" aria-live="polite"></p></div>
-      <figcaption>Draw on the plate to heat it. The edges are held cold. Push r past 0.25 to watch the scheme fail.</figcaption>
+      <figcaption>The same scheme as my solver, running live. The edges are held cold.</figcaption>
     </figure>
     <div>
       <div class="head">
-        <h2>A solver written in MATLAB</h2>
-        <p>I wrote an unsteady two-dimensional diffusion solver from first principles: finite differences in space, forward Euler in time, with fixed, periodic or time-varying edges. The plate here steps the same scheme.</p>
+        <h2>I can build the tool as well as use it</h2>
+        <p>I wrote a two-dimensional diffusion solver in MATLAB from first principles. Draw on the plate to heat it.</p>
+        <p class="team"><b>For your team</b> When the software doesn’t do what you need, I can write something that does, and I know where it breaks.</p>
       </div>
       <figure class="code"><figcaption>MATLAB, the update at every interior point</figcaption>
 <pre tabindex="0"><code>dudx2 = (u(i+1,j) - 2*u(i,j) + u(i-1,j)) / dx^2;
 dudy2 = (u(i,j+1) - 2*u(i,j) + u(i,j-1)) / dy^2;
 utp1(i,j) = u(i,j) + nu*dt*(dudx2 + dudy2);</code></pre></figure>
+
+    </div>
+  </div>
+  <details class="deep">
+    <summary>Break it on purpose, and see the equations</summary>
+    <div class="deep-in">
+  <div class="split">
+      <div class="ctl"><label for="step">Timestep number, r <output id="r-out" for="step">0.20</output></label>
+      <input id="step" type="range" min="0.05" max="0.3" step="0.01" value="0.2">
+      <p id="r-note" aria-live="polite"></p>
+      <p class="note">Push r past 0.25, then look at the plate above.</p></div>
+    <div>
       <figure class="code tex">
         <figcaption>LaTeX, how I write it up <button type="button" id="tex">Show source</button></figcaption>
         <div id="tex-math"><math display="block"><mfrac><mrow><mi>∂</mi><mi>u</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>ν</mi><mrow><mo stretchy="true">(</mo><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>u</mi></mrow><mrow><mi>∂</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>u</mi></mrow><mrow><mi>∂</mi><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true">)</mo></mrow></math></div>
@@ -274,6 +364,9 @@ utp1(i,j) = u(i,j) + nu*dt*(dudx2 + dudy2);</code></pre></figure>
       <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>ε</mi><mo>=</mo><mi class="mathcal">𝒪</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi class="mathcal">𝒪</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div><pre tabindex="0" hidden><code>\varepsilon=\mathcal O(\Delta t)+\mathcal O(\Delta x^2)</code></pre><p>First-order accurate in time, second-order in space.</p></div>
     </div>
   </div>
+
+    </div>
+  </details>
 </div></section>
 
 <section class="chapter c-plat" id="platform"><div class="in">
@@ -292,8 +385,9 @@ utp1(i,j) = u(i,j) + nu*dt*(dudx2 + dudy2);</code></pre></figure>
     </figure>
     <div>
       <div class="head">
-        <h2>A platform that trains balance</h2>
-        <p>My dissertation, in progress: a full-scale platform for people with Parkinson’s disease. It moves in two directions and rotates, on purpose, while measuring how a person recovers.</p>
+        <h2>I start with the person who’ll use it</h2>
+        <p>My dissertation, in progress: a moving platform that helps people with Parkinson’s disease train their balance, while measuring how they recover.</p>
+        <p class="team"><b>For your team</b> I can turn a human need into requirements, options and a plan to verify them.</p>
       </div>
       <ul class="status">
         <li class="done"><b>Done</b> Literature review and interim report</li>
@@ -305,6 +399,9 @@ utp1(i,j) = u(i,j) + nu*dt*(dudx2 + dudy2);</code></pre></figure>
       <p>Manufacture, patient testing and clinical validation are outside this project’s scope.</p>
     </div>
   </div>
+  <details class="deep">
+    <summary>See the balance model and equations</summary>
+    <div class="deep-in">
   <div class="split">
     <figure>
       <canvas id="pend" role="img" aria-label="Inverted pendulum figure swaying, beside a plot of its angle and speed"></canvas>
@@ -328,29 +425,32 @@ utp1(i,j) = u(i,j) + nu*dt*(dudx2 + dudy2);</code></pre></figure>
       <div class="eq"><div class="eq-m" tabindex="0" role="group" aria-label="Equation"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mo>=</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover></mrow><msqrt><mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></msqrt><mo separator="true">,</mo><mspace width="2em"></mspace><mover><mi>v</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover><mo>=</mo><mfrac><mi>L</mi><mi>T</mi></mfrac></mrow></math></div><pre tabindex="0" hidden><code>L=\sum_{i=1}^{N-1}\sqrt{(x_{i+1}-x_i)^2+(y_{i+1}-y_i)^2},\qquad \bar v=\frac{L}{T}</code></pre><p>Sway path length and mean speed, two standard balance measures.</p></div>
     </div>
   </div>
+
+    </div>
+  </details>
 </div></section>
 
-<section class="chapter c-more" id="more"><div class="in">
-  <div class="head"><h2>Built, pitched and measured</h2></div>
-  <div class="more">
-    <article class="win"><h3>Project SunVeil</h3><p class="big">1st place</p><p>I led a team through Brunel’s 10-week READY Programme. We developed a concept for disinfecting textiles with ultraviolet light and riboflavin in Afghan displacement camps, presented it to the ACAA and were invited to the Mayor’s Parlour in Hillingdon.</p></article>
-    <article><h3>Autonomous robot</h3><p>Built a robot that senses obstacles with ultrasound, plans a path in real time and drives it. Sensing, decisions and motors working as one loop.</p></article>
-    <article><h3>Pipe climber</h3><p>Concept for the IMechE Design Challenge brief: two opposed rubber wheels on one motor grip a vertical pipe, stabiliser wheels stop it twisting, and a limit switch sends it home from the top.</p></article>
+<section class="chapter c-plan" id="plan"><div class="in">
+  <div class="head">
+    <h2>My first three months with you</h2>
+    <p>I’ll need to learn how you work. This is how I’d make that time pay off.</p>
   </div>
-  <div class="split degree">
+  <ol class="plan">
+    <li><b>Month 1</b><h3>Learn your way of working</h3><p>Get to know your tools, standards and checks. Repeat a job you’ve already solved and match your answer.</p></li>
+    <li><b>Month 2</b><h3>Take work off someone’s desk</h3><p>Own a small analysis from setup to checked result, with every assumption written down.</p></li>
+    <li><b>Month 3</b><h3>Leave the team better off</h3><p>Turn a repeated task into a template or tool others can use, with a short guide.</p></li>
+  </ol>
+  <div class="split degree" id="facts">
     <div>
-      <h3>What the degree has given me</h3>
-      <table class="skills">
-        <thead><tr><th scope="col">I can</th><th scope="col">Shown in</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Set up, mesh and validate CFD</th><td><a href="#cfd">Aerofoil</a></td></tr>
-          <tr><th scope="row">Build finite element models and prove convergence</th><td><a href="#wing">Wing</a>, <a href="#plate">Plate</a></td></tr>
-          <tr><th scope="row">Analyse composites ply by ply</th><td><a href="#laminate">Laminate</a></td></tr>
-          <tr><th scope="row">Write numerical solvers in MATLAB</th><td><a href="#matlab">Diffusion solver</a></td></tr>
-          <tr><th scope="row">Turn a human need into engineering requirements</th><td><a href="#platform">Dissertation</a></td></tr>
-          <tr><th scope="row">Lead a team and present to outsiders</th><td>SunVeil</td></tr>
-        </tbody>
-      </table>
+      <h3>At a glance</h3>
+      <dl class="facts lined">
+        <div><dt>Degree</dt><dd>BEng Aerospace Engineering, Brunel University of London</dd></div>
+        <div><dt>Expected</dt><dd>First-Class Honours, June 2027</dd></div>
+        <div><dt>A-levels</dt><dd>Maths A*, Physics A*, Chemistry A*, Further Maths A</dd></div>
+        <div><dt>Engineering tools</dt><dd>ANSYS Fluent, Abaqus, MATLAB, LaTeX, Excel</dd></div>
+        <div><dt>Also built</dt><dd>An autonomous obstacle-avoiding robot, and a pipe-climber concept for an IMechE design brief</dd></div>
+        <div><dt>Languages</dt><dd>English, Gujarati</dd></div>
+      </dl>
     </div>
     <div>
       <h3>Selected marks</h3>
@@ -359,15 +459,15 @@ utp1(i,j) = u(i,j) + nu*dt*(dudx2 + dudy2);</code></pre></figure>
         <div style="--v:90"><dt>Mechanical Engineering Science, lab report</dt><dd>90.0%</dd></div>
         <div style="--v:88.5"><dt>Machine elements, manufacturing, materials and CAD, assignment</dt><dd>88.5%</dd></div>
       </dl>
-      <p class="note">Individual assessment marks. BEng Aerospace Engineering, expected graduation June 2027.</p>
+      <p class="note">Individual assessment marks, not overall module grades.</p>
     </div>
   </div>
 </div></section>
 
 <section class="chapter c-end" id="contact"><div class="in">
-  <h2>Let’s build something that flies</h2>
-  <p>I graduate in June 2027 and would love to hear about aerospace engineering roles.</p>
-  <p class="links"><a href="mailto:shivamshah1@hotmail.co.uk">shivamshah1@hotmail.co.uk</a><a href="https://github.com/2404Shiv">GitHub</a><a href="#top">Back to the wind tunnel</a></p>
+  <h2>Give me a problem your team is stuck on</h2>
+  <p>I graduate in June 2027 and I’m looking for aerospace engineering roles. Send me a job, a question or a challenge.</p>
+  <p class="links"><a href="mailto:shivamshah1@hotmail.co.uk">shivamshah1@hotmail.co.uk</a><a href="https://github.com/2404Shiv">GitHub</a></p>
 </div></section>
 </main>
 

@@ -2,7 +2,7 @@
 
 Live site: https://2404shiv.github.io/aerospace-portfolio/
 
-Aerofoil CFD, wing structures, plate theory, composites, a MATLAB diffusion solver and an ongoing dissertation.
+What I would bring to an engineering team, backed by CFD, structures, composites and MATLAB projects.
 
 Every push to `main` publishes the site. Text lives in `index.html`; figures live in `img/`.
 

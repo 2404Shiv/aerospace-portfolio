@@ -57,7 +57,7 @@ const jetLight = ramp([[40, 80, 235], [30, 185, 225], [70, 205, 110], [250, 205,
 {
   const foil = panelSolver(), pts = naca4412(90);
   const G = { x0: -2.6, y0: -1.9, h: 0.032, nx: 200, ny: 120 }, F = new Float32Array(G.nx * G.ny * 4);
-  let ready = false, alpha = 0, mode = 'flow';
+  let ready = false, alpha = 0;
   const build = () => {
     for (let j = 0, k = 0; j < G.ny; j++) for (let i = 0; i < G.nx; i++, k += 4) {
       let x = G.x0 + i * G.h, y = G.y0 + j * G.h;
@@ -96,7 +96,7 @@ const jetLight = ramp([[40, 80, 235], [30, 185, 225], [70, 205, 110], [250, 205,
       b.moveTo(s.cx + ox * s.k, s.cy - oy * s.k); b.lineTo(s.cx + p.x * s.k, s.cy - p.y * s.k);
     }
     g.lineWidth = 1.5;
-    bins.forEach((b, q) => { g.strokeStyle = mode === 'flow' ? jet(q / (BINS - 1)) : 'rgba(12,28,43,.5)'; g.stroke(b); });
+    bins.forEach((b, q) => { g.strokeStyle = jet(q / (BINS - 1)); g.stroke(b); });
   };
   const body = (s, erase) => { // erase clears last frame's position so the pitching aerofoil leaves no smear
     const g = s.ctx, c = Math.cos(alpha), n = Math.sin(alpha);
@@ -126,62 +126,9 @@ const jetLight = ramp([[40, 80, 235], [30, 185, 225], [70, 205, 110], [250, 205,
       step(s, 0.0085); body(s);
     },
   });
-  /* pressure field: Cp = 1 - V^2 in bands, strongest near the surface and clear in the far field */
-  const buf = document.createElement('canvas'), bg = buf.getContext('2d'), CELL = 4;
-  let key = '';
-  const field = scene($('#press'), {
-    always: true, size() { key = ''; },
-    draw(s) {
-      const k = mode + alpha.toFixed(4), h = hero;
-      if (k === key || !ready || !h.k) return;
-      key = k; s.ctx.clearRect(0, 0, s.w, s.h);
-      if (mode !== 'press') return;
-      const W = buf.width = Math.ceil(s.w / CELL), H = buf.height = Math.ceil(s.h / CELL), im = bg.createImageData(W, H), c = Math.cos(alpha), n = Math.sin(alpha);
-      for (let j = 0, q = 0; j < H; j++) for (let i = 0; i < W; i++, q += 4) {
-        const [u, v] = vel((i * CELL - h.cx) / h.k, (h.cy - j * CELL) / h.k, c, n), cp = 1 - u * u - v * v;
-        const b = Math.round(cp * 8) / 8, a = Math.min(1, Math.abs(b) * 1.15), t = Math.min(1, Math.abs(b) / 1.8);
-        im.data[q] = b < 0 ? 60 + 60 * t : 255; im.data[q + 1] = b < 0 ? 130 - 100 * t : 100; im.data[q + 2] = b < 0 ? 235 - 55 * t : 40; im.data[q + 3] = a * 235;
-      }
-      bg.putImageData(im, 0, 0); s.ctx.imageSmoothingQuality = 'high'; s.ctx.drawImage(buf, 0, 0, W * CELL, H * CELL);
-    },
-  });
-  /* overlay: incidence, chord line and surface pressure vectors from the exact panel solution */
-  const probes = [];
-  for (let i = 3; i < pts.length - 3; i += 4) {
-    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i + 1], d = Math.hypot(x1 - x0, y1 - y0), nx = -(y1 - y0) / d, ny = (x1 - x0) / d;
-    probes.push({ x: pts[i][0], y: pts[i][1], nx, ny });
-  }
-  const over = scene($('#foil'), {
-    always: true, size() {},
-    draw(s) {
-      const g = s.ctx, h = hero, c = Math.cos(alpha), n = Math.sin(alpha);
-      if (!h.k) return;
-      const at = (x, y) => [h.cx + ((x - 0.4) * c + y * n) * h.k, h.cy - (-(x - 0.4) * n + y * c) * h.k];
-      g.clearRect(0, 0, s.w, s.h); g.strokeStyle = g.fillStyle = '#0c1c2b';
-      const [tx, ty] = at(1, 0), R = 0.42 * h.k;
-      g.lineWidth = 1.25; g.setLineDash([6, 6]);
-      line(g, at(1, 0), at(-0.18, 0)); line(g, [tx, ty], [tx - 1.18 * h.k, ty]); g.setLineDash([]);
-      g.beginPath(); g.arc(tx, ty, R * 1.9, Math.PI, Math.PI + alpha, alpha < 0); g.stroke();
-      label(g, 'α', tx - R * 1.9 - 12, ty - (R * 1.9 * alpha) / 2 + 5, 'center', 18);
-      if (mode !== 'press') return;
-      g.lineWidth = 1.5;
-      for (const p of probes) {
-        p.b ||= foil.basisAt(p.x + p.nx * 0.006, p.y + p.ny * 0.006);
-        const u = p.b[0] * c + p.b[2] * n, v = p.b[1] * c + p.b[3] * n, cp = 1 - u * u - v * v, l = Math.min(0.34, Math.abs(cp) * 0.052);
-        if (l < 0.012) continue;
-        const a = at(p.x, p.y), b = at(p.x + p.nx * l, p.y + p.ny * l);
-        g.strokeStyle = cp < 0 ? '#3b1fa8' : '#b33205';
-        cp < 0 ? arrow(g, ...a, ...b) : arrow(g, ...b, ...a);
-      }
-    },
-  });
-  $$('[data-mode]').forEach((b) => (b.onclick = () => {
-    mode = b.dataset.mode; $$('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    hero.ctx.clearRect(0, 0, hero.w, hero.h); hero.dirty = field.dirty = over.dirty = true;
-  }));
   slider.oninput = () => {
     $('#alpha-out').textContent = (+slider.value).toFixed(slider.value % 1 ? 2 : 0) + '°';
-    $('#cl-out').textContent = foil.cl(target()).toFixed(2); hero.dirty = field.dirty = over.dirty = true;
+    $('#cl-out').textContent = foil.cl(target()).toFixed(2); hero.dirty = true;
   };
   slider.oninput();
 }
@@ -576,6 +523,7 @@ $$('.maths').forEach((m) => {
 // only equations that actually scroll need a keyboard stop
 const stops = () => $$('.eq-m').forEach((e) => (e.scrollWidth > e.clientWidth + 1 ? (e.tabIndex = 0) : e.removeAttribute('tabindex')));
 document.fonts.ready.then(stops); addEventListener('resize', stops);
+$$('.deep').forEach((d) => d.addEventListener('toggle', stops));
 
 /* ---------- figures: morph between results and to full size ---------- */
 const morph = (fn) => (document.startViewTransition && !calm.matches ? document.startViewTransition(fn) : (fn(), { finished: Promise.resolve() }));
@@ -607,11 +555,12 @@ const morph = (fn) => (document.startViewTransition && !calm.matches ? document.
 
 /* ---------- navigation ---------- */
 $$('#menu a').forEach((a) => a.addEventListener('click', () => $('#menu').hidePopover()));
-const links = $$('.bar-links a');
+const links = $$('.bar-links a'), proof = ['wing', 'cfd', 'laminate', 'plate', 'matlab', 'platform'];
 const spy = new IntersectionObserver((es) => es.forEach((e) => {
-  const l = links.find((a) => a.hash === '#' + e.target.id);
-  if (l) e.isIntersecting ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current');
+  if (!e.isIntersecting) return;
+  const id = proof.includes(e.target.id) ? 'wing' : e.target.id; // every project belongs to the Proof link
+  links.forEach((a) => (a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
 }), { rootMargin: '-45% 0px -54% 0px' });
-$$('.chapter').forEach((c) => spy.observe(c));
+$$('.hero, .chapter').forEach((c) => spy.observe(c));
 
 requestAnimationFrame(loop);
